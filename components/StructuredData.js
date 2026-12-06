@@ -51,9 +51,9 @@ export function EventJsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "Event",
-    name: "ForgeHacks Winter 2026",
+    name: "ForgeHacks December 2026",
     description:
-      "ForgeHacks Winter 2026 is a free online AI hackathon for students, December 19 to 27, 2026. Participants build AI projects across four tracks: AI + Education, AI for Social Good, AI + Cybersecurity, and Open Innovation.",
+      "ForgeHacks December 2026 is a free online AI hackathon for students, December 19 to 27, 2026. Participants build AI projects across four tracks: AI + Education, AI for Social Good, AI + Cybersecurity, and Open Innovation.",
     // Matches HACKING_STARTS / SUBMISSIONS_CLOSE in components/siteConfig.js.
     startDate: "2026-12-19T12:00:00-05:00",
     endDate: "2026-12-27T12:00:00-05:00",

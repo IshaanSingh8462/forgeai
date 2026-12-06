@@ -38,7 +38,7 @@ export const faqs = [
     a: "All prizes are paid within two weeks of winners being announced. Winners are announced January 3 and all prizes are paid by January 15.",
   },
   {
-    q: "When is ForgeHacks Winter 2026?",
+    q: "When is ForgeHacks December 2026?",
     a: "Hacking starts December 19 and submissions close December 27. Winners are announced January 3.",
   },
   {
@@ -92,7 +92,7 @@ export const faqSchema = [
   { q: "What is the team size at ForgeHacks?", a: "You can compete solo or in a team of up to four. Teammates can be found in the ForgeHacks Discord." },
   { q: "Do I need AI experience for ForgeHacks?", a: "No. ForgeHacks is open to every experience level, and using AI in your project is encouraged but not required." },
   { q: "How are ForgeHacks prizes paid?", a: "All prizes are paid within two weeks of winners being announced. Winners are announced January 3 and all prizes are paid by January 15." },
-  { q: "When is ForgeHacks Winter 2026?", a: "Hacking starts December 19 and submissions close December 27. Winners are announced January 3." },
+  { q: "When is ForgeHacks December 2026?", a: "Hacking starts December 19 and submissions close December 27. Winners are announced January 3." },
   { q: "Is ForgeHacks online?", a: "Yes. It's fully online, so students can take part from anywhere with an internet connection." },
   { q: "How do I register for ForgeHacks?", a: "Register on the ForgeHacks Devpost page, linked from the Register on Devpost button on the site." },
   { q: "What can I build at ForgeHacks?", a: "Anything you like. Pick one of the four tracks: AI + Education, AI for Social Good, AI + Cybersecurity, or Open Innovation." },

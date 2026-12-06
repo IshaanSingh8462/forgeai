@@ -61,15 +61,15 @@ export default function Sponsors() {
             className="rounded-3xl glass p-10 md:p-14 text-center"
           >
             <h3 className="font-display text-h3 font-semibold">
-              Sponsor ForgeHacks Winter
+              Sponsor ForgeHacks December
             </h3>
             <p className="text-mist mt-3 max-w-md mx-auto">
               Our October event drew {PAST_STATS.registered.toLocaleString("en-US")} registered
               students from {PAST_STATS.countries} countries. Put your brand in
-              front of them this winter.
+              front of them this month.
             </p>
             <a
-              href={`mailto:${CONTACT_EMAIL}?subject=Sponsoring%20ForgeHacks%20Winter%202026`}
+              href={`mailto:${CONTACT_EMAIL}?subject=Sponsoring%20ForgeHacks%20December%202026`}
               className="inline-block mt-6 rounded-full bg-gradient-to-r from-ember to-gold px-7 py-3 font-semibold text-void shadow-ember hover:shadow-[0_0_50px_rgba(47,123,255,0.5)] transition-shadow"
             >
               Email {CONTACT_EMAIL}

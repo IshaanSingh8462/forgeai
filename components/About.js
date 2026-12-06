@@ -7,7 +7,7 @@ import BuildVisual from "./BuildVisual";
 const paragraphs = [
   "ForgeHacks is a free, fully online hackathon for students. We built it so anyone, anywhere, can spend a few days making something real with AI, whatever their experience.",
   "Whether you're experimenting with generative AI, building agents, or making a tool you wish existed, pick a track and start. Work solo or with a team.",
-  "Winter 2026 runs December 19 to 27. Our first event in October brought in builders from 82 countries, and we're doing it again.",
+  "ForgeHacks December runs December 19 to 27. Our first event in October brought in builders from 82 countries, and we're doing it again.",
 ];
 
 export default function About() {

@@ -106,7 +106,7 @@ export default function Hero() {
         >
           ForgeHacks
           <br />
-          <span className="text-gradient">Winter 2026</span>
+          <span className="text-gradient">December 2026</span>
         </motion.h1>
 
         <motion.p
