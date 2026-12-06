@@ -31,7 +31,7 @@ export function OrganizationJsonLd() {
     sameAs: [
       "https://www.instagram.com/forge.hacks/",
       "https://discord.gg/RXENwZ5nc4",
-      "https://forgehacks-winter-2026.devpost.com/", // TODO: match DEVPOST_URL in siteConfig.js
+      "https://forgehacks-december-2026.devpost.com/", // TODO: match DEVPOST_URL in siteConfig.js
     ],
   };
   return <JsonLd data={data} />;

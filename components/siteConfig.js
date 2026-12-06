@@ -4,7 +4,7 @@
 
 // TODO: replace with the real Winter 2026 Devpost URL once the page is live.
 // Every "Register on Devpost" button on the site reads this one value.
-export const DEVPOST_URL = "https://forgehacks-winter-2026.devpost.com";
+export const DEVPOST_URL = "https://forgehacks-december-2026.devpost.com/";
 
 export const DISCORD_URL = "https://discord.gg/RXENwZ5nc4";
 export const CONTACT_EMAIL = "team@forgehacks.dev";
