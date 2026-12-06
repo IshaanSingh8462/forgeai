@@ -7,12 +7,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        void: "#060504",
-        abyss: "#0C0A08",
-        ember: "#FF6B00",
-        gold: "#FFB800",
-        flare: "#FF9D4D",
-        mist: "#B8B8C2",
+        void: "#050A14",
+        abyss: "#0A1220",
+        ember: "#2F7BFF",
+        gold: "#6FD3FF",
+        flare: "#5CCBFF",
+        mist: "#B3C0D4",
       },
       fontFamily: {
         display: ["var(--font-space-grotesk)", "sans-serif"],
@@ -24,11 +24,11 @@ module.exports = {
         "h3": ["clamp(1.5rem, 3vw, 2.25rem)", { lineHeight: "1.15" }],
       },
       backgroundImage: {
-        "grid-glow": "radial-gradient(circle at 50% 0%, rgba(255,107,0,0.08), transparent 60%)",
+        "grid-glow": "radial-gradient(circle at 50% 0%, rgba(47,123,255,0.08), transparent 60%)",
       },
       boxShadow: {
-        ember: "0 0 40px rgba(255,107,0,0.35)",
-        flare: "0 0 40px rgba(255,157,77,0.3)",
+        ember: "0 0 40px rgba(47,123,255,0.35)",
+        flare: "0 0 40px rgba(92,203,255,0.3)",
       },
       animation: {
         "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",

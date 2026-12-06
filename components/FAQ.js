@@ -2,37 +2,27 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { DEVPOST_URL, DISCORD_URL, CONTACT_EMAIL } from "./siteConfig";
+
+const linkClass = "text-gold hover:text-ember underline font-medium transition-colors";
 
 // Display copy (JSX allowed, used for the on-page accordion).
 export const faqs = [
   {
-    q: "Is ForgeHacks online?",
-    a: "Yes — ForgeHacks is a fully online hackathon, so you can take part from anywhere in the world with an internet connection.",
+    q: "Is it free?",
+    a: "Yes, it's free to enter.",
   },
   {
-    q: "When is ForgeHacks 2026 and how long does it run?",
-    a: "ForgeHacks 2026 runs October 3 - 10, 2026. Building starts on Oct 3 and hacking ends on Oct 10, followed by a judging period and a winners announcement.",
+    q: "Who can join?",
+    a: "Students. Any current student anywhere in the world can take part, and first-time hackers are welcome.",
   },
   {
-    q: "Who can participate?",
-    a: "Any current student anywhere in the world. First-time hackers are welcome and encouraged.",
-  },
-  {
-    q: "Do I need prior coding, programming, or AI experience?",
-    a: "No! ForgeHacks is meant for students with all levels of experience. Mentors and workshops will be provided for those interested in learning more.",
-  },
-  {
-    q: "Do I need a team before I arrive?",
+    q: "What is the team size?",
     a: (
       <>
-        No, students can either compete solo or have up to four members. If you
-        want a team member, join the{" "}
-        <a
-          href="https://discord.gg/RXENwZ5nc4"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-gold hover:text-ember underline font-medium transition-colors"
-        >
+        You can compete solo or in a team of up to four. To find teammates, join
+        the{" "}
+        <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
           Discord
         </a>{" "}
         and go to the <strong>#team-finder</strong> channel.
@@ -40,53 +30,52 @@ export const faqs = [
     ),
   },
   {
-    q: "How do I register for ForgeHacks?",
+    q: "Do I need AI experience?",
+    a: "No. ForgeHacks is open to every experience level, and using AI in your project is encouraged but not required.",
+  },
+  {
+    q: "How are prizes paid?",
+    a: "All prizes are paid within two weeks of winners being announced. Winners are announced January 3 and all prizes are paid by January 15.",
+  },
+  {
+    q: "When is ForgeHacks Winter 2026?",
+    a: "Hacking starts December 19 and submissions close December 27. Winners are announced January 3.",
+  },
+  {
+    q: "Is ForgeHacks online?",
+    a: "Yes. It's fully online, so you can take part from anywhere with an internet connection.",
+  },
+  {
+    q: "How do I register?",
     a: (
       <>
-        Registration is open on our{" "}
-        <a
-          href="https://forgehacks-2026.devpost.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-gold hover:text-ember underline font-medium transition-colors"
-        >
+        Register on our{" "}
+        <a href={DEVPOST_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
           Devpost page
         </a>
-        . You can also click "Register Now" anywhere on this site.
+        .
       </>
     ),
   },
   {
     q: "What should I build?",
-    a: "Build anything you want! Use the tracks as inspiration to guide the purpose of your project.",
+    a: "Anything you like. Pick one of the four tracks, or choose Open Innovation if your idea doesn't fit the others.",
   },
   {
     q: "Can I use existing code or open-source libraries?",
-    a: "Yes. Frameworks, libraries, and boilerplate are fair game. The core logic of your submission needs to be your own, no plagiarism.",
-  },
-  {
-    q: "Do I need to use AI in my project?",
-    a: "No, using AI is not mandatory, but it is strongly encouraged.",
+    a: "Yes. Frameworks, libraries and boilerplate are fair game. The core logic of your submission needs to be your own.",
   },
   {
     q: "I have more questions. Who can I ask?",
     a: (
       <>
         Join the{" "}
-        <a
-          href="https://discord.gg/RXENwZ5nc4"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-gold hover:text-ember underline font-medium transition-colors"
-        >
+        <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
           Discord
         </a>{" "}
-        and open a support ticket, or email us at{" "}
-        <a
-          href="mailto:team@forgehacks.dev"
-          className="text-gold hover:text-ember underline font-medium transition-colors"
-        >
-          team@forgehacks.dev
+        or email{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
+          {CONTACT_EMAIL}
         </a>
         .
       </>
@@ -98,46 +87,17 @@ export const faqs = [
 // schema (Answer.text must be a string, not JSX). Keep these two arrays
 // in sync when editing FAQ copy.
 export const faqSchema = [
-  {
-    q: "Is ForgeHacks online?",
-    a: "Yes, ForgeHacks is a fully online hackathon that students anywhere in the world can join.",
-  },
-  {
-    q: "When is ForgeHacks 2026 and how long does it run?",
-    a: "ForgeHacks 2026 runs October 3-10, 2026, followed by a judging period and a winners announcement.",
-  },
-  {
-    q: "Who can participate in ForgeHacks?",
-    a: "Any current student anywhere in the world. First-time hackers are welcome and encouraged.",
-  },
-  {
-    q: "Do I need prior coding or AI experience for ForgeHacks?",
-    a: "No. ForgeHacks is designed for students of all experience levels, with mentors and workshops available for beginners.",
-  },
-  {
-    q: "Do I need a team before ForgeHacks starts?",
-    a: "No. Students can compete solo or in teams of up to four, and can find teammates in the ForgeHacks Discord.",
-  },
-  {
-    q: "How do I register for ForgeHacks?",
-    a: "Registration is open on the ForgeHacks Devpost page, linked from the Register Now button on the site.",
-  },
-  {
-    q: "What can I build at ForgeHacks?",
-    a: "Participants can build any AI project, using the ForgeHacks tracks as inspiration for direction and purpose.",
-  },
-  {
-    q: "Can I use open-source code at ForgeHacks?",
-    a: "Yes. Frameworks, libraries, and boilerplate are allowed, but the core logic of each submission must be original work.",
-  },
-  {
-    q: "Is AI required in a ForgeHacks project?",
-    a: "No, using AI is not mandatory, but it is strongly encouraged.",
-  },
-  {
-    q: "How can I get help during ForgeHacks?",
-    a: "Questions can be asked in the ForgeHacks Discord support channel or by emailing forgeaihackathon@gmail.com.",
-  },
+  { q: "Is ForgeHacks free?", a: "Yes, it's free to enter." },
+  { q: "Who can join ForgeHacks?", a: "Students. Any current student anywhere in the world can take part, and first-time hackers are welcome." },
+  { q: "What is the team size at ForgeHacks?", a: "You can compete solo or in a team of up to four. Teammates can be found in the ForgeHacks Discord." },
+  { q: "Do I need AI experience for ForgeHacks?", a: "No. ForgeHacks is open to every experience level, and using AI in your project is encouraged but not required." },
+  { q: "How are ForgeHacks prizes paid?", a: "All prizes are paid within two weeks of winners being announced. Winners are announced January 3 and all prizes are paid by January 15." },
+  { q: "When is ForgeHacks Winter 2026?", a: "Hacking starts December 19 and submissions close December 27. Winners are announced January 3." },
+  { q: "Is ForgeHacks online?", a: "Yes. It's fully online, so students can take part from anywhere with an internet connection." },
+  { q: "How do I register for ForgeHacks?", a: "Register on the ForgeHacks Devpost page, linked from the Register on Devpost button on the site." },
+  { q: "What can I build at ForgeHacks?", a: "Anything you like. Pick one of the four tracks: AI + Education, AI for Social Good, AI + Cybersecurity, or Open Innovation." },
+  { q: "Can I use open-source code at ForgeHacks?", a: "Yes. Frameworks, libraries and boilerplate are allowed, but the core logic of each submission must be original work." },
+  { q: "How can I get help during ForgeHacks?", a: "Ask in the ForgeHacks Discord or email team@forgehacks.dev." },
 ];
 
 function FAQItem({ faq, isOpen, onClick }) {

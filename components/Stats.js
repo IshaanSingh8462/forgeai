@@ -2,12 +2,13 @@
 
 import { motion, useInView, animate } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { PAST_STATS } from "./siteConfig";
 
 const stats = [
-  { value: 3300, suffix: "+", label: "Builders" },
-  { value: 30, suffix: "+", label: "Judges/Mentors" },
-  { value: 7, suffix: "", label: "days" },
-  { value: 6, suffix: "", label: "Tracks" },
+  { value: PAST_STATS.registered, suffix: "", label: "Registered" },
+  { value: PAST_STATS.countries, suffix: "", label: "Countries" },
+  { value: PAST_STATS.projects, suffix: "", label: "Projects" },
+  { value: PAST_STATS.sponsors, suffix: "", label: "Sponsors" },
 ];
 
 function Counter({ value, suffix }) {
@@ -22,7 +23,7 @@ function Counter({ value, suffix }) {
       ease: "easeOut",
       onUpdate(latest) {
         if (ref.current) {
-          ref.current.textContent = Math.floor(latest) + suffix;
+          ref.current.textContent = Math.floor(latest).toLocaleString("en-US") + suffix;
         }
       },
     });
@@ -42,7 +43,7 @@ function Counter({ value, suffix }) {
 
 export default function Stats() {
   return (
-    <section className="relative py-28 px-6">
+    <section className="relative py-16 px-6">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -51,9 +52,7 @@ export default function Stats() {
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
-          <span className="eyebrow">Scale</span>
-          <h2 className="font-display text-h2 font-bold mt-3">
-          </h2>
+          <span className="eyebrow">The results</span>
         </motion.div>
 
         <div className="relative grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-6">
@@ -66,7 +65,7 @@ export default function Stats() {
               x2="87.5%"
               y1="50%"
               y2="50%"
-              stroke="#FF9D4D"
+              stroke="#5CCBFF"
               strokeOpacity="0.25"
               strokeDasharray="2 8"
               initial={{ pathLength: 0 }}

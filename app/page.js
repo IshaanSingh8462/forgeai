@@ -1,17 +1,14 @@
 import SmoothScroll from "../components/SmoothScroll";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
-import Stats from "../components/Stats";
 import About from "../components/About";
 import Tracks from "../components/Tracks";
 import Schedule from "../components/Schedule";
 import Prizes from "../components/Prizes";
-import Mentors from "../components/Mentors";
-import Ambassadors from "../components/Ambassadors";
-import Judges from "../components/Judges";
-import Founders from "../components/Founders";
 import Sponsors from "../components/Sponsors";
 import FAQ, { faqSchema } from "../components/FAQ";
+import Founders from "../components/Founders";
+import PastEvent from "../components/PastEvent";
 import Footer from "../components/Footer";
 import { FaqJsonLd } from "../components/StructuredData";
 
@@ -24,17 +21,14 @@ export default function Home() {
       <Navbar />
       <main className="relative">
         <Hero />
-        <Stats />
         <About />
-        <Founders />
         <Tracks />
         <Schedule />
         <Prizes />
-        <Judges />
-        <Mentors />
-        <Ambassadors />
         <Sponsors />
         <FAQ />
+        <Founders />
+        <PastEvent />
       </main>
       <Footer />
     </SmoothScroll>

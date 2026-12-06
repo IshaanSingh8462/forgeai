@@ -3,67 +3,33 @@
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
 
-import { ReactNode } from "react";
-
 const days = [
   {
     label: "Saturday",
-    date: "Oct 3",
+    date: "Dec 19",
     events: [
-      { time: "12:00 PM", title: "ForgeHacks Starts!", desc: "Workshops, Mentor Meetings, and more start here." },
-      { time: "12:00 PM", title: "Prompts Revealed", desc: "Prompts for tracks will be revealed today." },
-      {
-        time: "12:00 PM",
-        title: "Start Building",
-        desc: ( 
-          <>
-            Go to the{" "}
-            <a
-              href="https://discord.gg/9EdkYs3jc"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gold hover:text-ember underline font-medium transition-colors"
-            >
-              Discord
-            </a>{" "}
-            to find teams, ask questions, or just hang out and learn.
-          </>
-        ),
-      },
+      { title: "Hacking starts", desc: "Form a team or go solo and start building." },
     ],
   },
   {
-    label: "Sun - Sat",
-    date: "4 - 9",
+    label: "Sunday",
+    date: "Dec 27",
     events: [
-      { time: "----- --", title: "Mentor office hours", desc: "1:1 sessions with engineers from our sponsor teams." },
-      { time: "----- --", title: "Workshops", desc: "Beginner Coder? Join this to learn more about CS basics." },
-      { time: "----- --", title: "Ask Questions", desc: "If you have questions or need help, ask away. We and Mentors are here to support you." },
+      { title: "Submissions close", desc: "Submit your project on Devpost before the deadline." },
     ],
   },
   {
-    label: "Saturday 2",
-    date: "Oct 10",
+    label: "Sunday 2",
+    date: "Jan 3",
     events: [
-      { time: "12:00 PM", title: "Hacking ends", desc: "Submissions lock. Step away from the keyboard." },
-      { time: "1:00 PM", title: "Judging", desc: "Judges will now start to grade your projects." },
-      { time: "5:00 PM", title: "Gallery Opens", desc: "Look at all of the submissions here. Not graded yet, just for show." }
+      { title: "Winners announced", desc: "Winners are announced for every track." },
     ],
   },
   {
-    label: "Sat/Sun",
-    date: "10 - 11",
+    label: "Friday",
+    date: "Jan 15",
     events: [
-      { time: "----- --", title: "Judging weekend", desc: "Judges will be grading all of your projects." },
-      { time: "----- --", title: "Public Voting", desc: "Vote for your favorite projects" },
-      { time: "----- --", title: "Provide Feedback", desc: "This is out first hackathon, so we would really appreciate some feedback to do even better next time!" },
-    ],
-  },
-  {
-    label: "Monday",
-    date: "Oct 12",
-    events: [
-      { time: "3:00 PM", title: "Winners Announced", desc: "Winners will be revealed, and prizes will be given out!" },
+      { title: "All prizes paid", desc: "Every prize is paid out within two weeks of the announcement." },
     ],
   },
 ];
@@ -86,7 +52,7 @@ export default function Schedule() {
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
-          <span className="eyebrow">7 days</span>
+          <span className="eyebrow">Dec 19 – Jan 15</span>
           <h2 className="font-display text-h2 font-bold mt-3">The schedule.</h2>
         </motion.div>
 
@@ -135,8 +101,7 @@ export default function Schedule() {
                         }`}
                       >
                         <div className="glass rounded-2xl p-5">
-                          <span className="eyebrow">{event.time}</span>
-                          <h4 className="font-display font-semibold mt-1">
+                          <h4 className="font-display font-semibold">
                             {event.title}
                           </h4>
                           <p className="text-sm text-mist mt-1">{event.desc}</p>

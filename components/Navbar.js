@@ -3,18 +3,17 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { DEVPOST_URL } from "./siteConfig";
 
 const links = [
   { label: "About", href: "#about" },
-  { label: "Founders", href: "#founders" },
   { label: "Tracks", href: "#tracks" },
   { label: "Schedule", href: "#schedule" },
   { label: "Prizes", href: "#prizes" },
-  { label: "Judges", href: "#judges" },
-  { label: "Mentors", href: "#mentors" },
-  { label: "Ambassadors", href: "#ambassadors" },
   { label: "Sponsors", href: "#sponsors" },
   { label: "FAQ", href: "#faq" },
+  { label: "Founders", href: "#founders" },
+  { label: "Past event", href: "#past-event" },
 ];
 
 export default function Navbar() {
@@ -48,7 +47,7 @@ export default function Navbar() {
               width={28}
               height={28}
               priority
-              className="relative object-contain"
+              className="relative object-contain hue-rotate-180"
             />
           </span>
           <span className="font-display font-semibold text-lg tracking-tight">
@@ -56,7 +55,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Primary">
           {links.map((link) => (
             <a
               key={link.href}
@@ -68,17 +67,17 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4">
           <a
-            href="https://forgehacks-2026.devpost.com"
-            className="rounded-full bg-gradient-to-r from-ember to-gold px-5 py-2 text-sm font-semibold text-void shadow-ember hover:shadow-[0_0_55px_rgba(255,107,0,0.55)] transition-shadow"
+            href={DEVPOST_URL}
+            className="rounded-full bg-gradient-to-r from-ember to-gold px-5 py-2 text-sm font-semibold text-void shadow-ember hover:shadow-[0_0_55px_rgba(47,123,255,0.55)] transition-shadow"
           >
-            Register Now
+            Register on Devpost
           </a>
         </div>
 
         <button
-          className="md:hidden text-white"
+          className="lg:hidden text-white"
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -90,7 +89,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="md:hidden mt-4 mx-6 rounded-2xl glass p-6 flex flex-col gap-4">
+        <div className="lg:hidden mt-4 mx-6 rounded-2xl glass p-6 flex flex-col gap-4">
           {links.map((link) => (
             <a
               key={link.href}
@@ -102,11 +101,11 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="https://forgehacks-2026.devpost.com"
+            href={DEVPOST_URL}
             onClick={() => setOpen(false)}
             className="rounded-full bg-gradient-to-r from-ember to-gold px-5 py-2 text-sm font-semibold text-void text-center"
           >
-            Register Now
+            Register on Devpost
           </a>
         </div>
       )}

@@ -1,11 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { DEVPOST_URL, DISCORD_URL } from "./siteConfig";
 
 const social = [
   { label: "Instagram", href: "https://www.instagram.com/forge.hacks/" },
-  { label: "DevPost", href: "https://forgehacks-2026.devpost.com" },
-  { label: "Discord", href: "https://discord.gg/RXENwZ5nc4" },
+  { label: "DevPost", href: DEVPOST_URL },
+  { label: "Discord", href: DISCORD_URL },
 ];
 
 export default function Footer() {
@@ -24,13 +25,13 @@ export default function Footer() {
             Ready to <span className="text-gradient">forge</span>?
           </h2>
           <p className="text-mist mt-4">
-            Join thousands of other high school and college students building with AI.
+            Join students from around the world building with AI, December 19 to 27.
           </p>
           <a
-            href="https://forgehacks-2026.devpost.com/?ref_feature=challenge&ref_medium=discover&_gl=1*p9zpyu*_gcl_au*MTQyMTkxOTA4MS4xNzgxMDYyNDIz*_ga*Mzc3ODk4NjkuMTc4MTA2MjQyMw..*_ga_0YHJK3Y10M*czE3ODUzNTI2MjAkbzU0JGcxJHQxNzg1MzYxODM0JGoxJGwwJGgw"
-            className="inline-block mt-8 rounded-full bg-gradient-to-r from-ember to-gold px-10 py-4 font-semibold text-void shadow-ember hover:shadow-[0_0_60px_rgba(255,107,0,0.55)] hover:scale-[1.03] transition-all"
+            href={DEVPOST_URL}
+            className="inline-block mt-8 rounded-full bg-gradient-to-r from-ember to-gold px-10 py-4 font-semibold text-void shadow-ember hover:shadow-[0_0_60px_rgba(47,123,255,0.55)] hover:scale-[1.03] transition-all"
           >
-            Register Now
+            Register on Devpost
           </a>
         </motion.div>
       </section>
@@ -63,7 +64,10 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <p className="text-center text-xs text-mist/50 mt-10">
+        <p className="text-center text-sm text-mist mt-10">
+          Fiscally sponsored by The Hack Foundation (Hack Club), a 501(c)(3) nonprofit.
+        </p>
+        <p className="text-center text-xs text-mist/50 mt-4">
           © {new Date().getFullYear()} ForgeHacks. All rights reserved.
         </p>
       </footer>

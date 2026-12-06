@@ -3,39 +3,46 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import NeuralField from "./NeuralField";
+import {
+  DEVPOST_URL,
+  DISCORD_URL,
+  HACKING_STARTS,
+  SUBMISSIONS_CLOSE,
+} from "./siteConfig";
 
-const TRACK_PROMPTS_RELEASED = new Date("2026-10-10T12:00:00-04:00");
-
-function useCountdown(target) {
-  const [time, setTime] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-    done: false,
-  });
+function useCountdown() {
+  // `now` stays null until mounted so the server and client render the same
+  // markup (no flash of 00:00:00:00).
+  const [now, setNow] = useState(null);
 
   useEffect(() => {
-    const tick = () => {
-      const diff = Math.max(0, target.getTime() - Date.now());
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-      setTime({
-        days,
-        hours,
-        minutes,
-        seconds,
-        done: diff === 0,
-      });
-    };
+    const tick = () => setNow(Date.now());
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
-  }, [target]);
+  }, []);
 
-  return time;
+  if (now === null) return { ready: false };
+
+  let phase = "before";
+  let target = HACKING_STARTS.getTime();
+  if (now >= SUBMISSIONS_CLOSE.getTime()) {
+    phase = "closed";
+    target = now;
+  } else if (now >= HACKING_STARTS.getTime()) {
+    phase = "live";
+    target = SUBMISSIONS_CLOSE.getTime();
+  }
+
+  const diff = Math.max(0, target - now);
+  return {
+    ready: true,
+    phase,
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
 }
 
 function TimeUnit({ value, label }) {
@@ -64,7 +71,7 @@ export default function Hero() {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const bgY = useTransform(scrollYProgress, [0, 1], [0, 80]);
 
-  const { days, hours, minutes, seconds, done } = useCountdown(TRACK_PROMPTS_RELEASED);
+  const countdown = useCountdown();
 
   return (
     <section
@@ -88,7 +95,7 @@ export default function Hero() {
           transition={{ delay: 0.2, duration: 0.6 }}
           className="eyebrow inline-block mb-6"
         >
-          ForgeHacks 2026 · Online AI Hackathon for Students
+          Online AI Hackathon for Students
         </motion.span>
 
         <motion.h1
@@ -97,9 +104,9 @@ export default function Hero() {
           transition={{ delay: 0.35, duration: 0.7, ease: "easeOut" }}
           className="font-display text-hero font-bold text-white"
         >
-          Forge the Future
+          ForgeHacks
           <br />
-          <span className="text-gradient">with AI.</span>
+          <span className="text-gradient">Winter 2026</span>
         </motion.h1>
 
         <motion.p
@@ -108,7 +115,7 @@ export default function Hero() {
           transition={{ delay: 0.5, duration: 0.7 }}
           className="mx-auto mt-6 max-w-2xl text-lg text-mist"
         >
-          October 3 - 10, 2026 · Fully online, worldwide
+          A free online AI hackathon for students. December 19 to 27.
         </motion.p>
 
         <motion.div
@@ -118,16 +125,18 @@ export default function Hero() {
           className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <a
-            href="https://forgehacks-2026.devpost.com"
-            className="rounded-full bg-gradient-to-r from-ember to-gold px-8 py-3.5 font-semibold text-void shadow-ember hover:shadow-[0_0_60px_rgba(255,107,0,0.55)] hover:scale-[1.03] transition-all"
+            href={DEVPOST_URL}
+            className="rounded-full bg-gradient-to-r from-ember to-gold px-8 py-3.5 font-semibold text-void shadow-ember hover:shadow-[0_0_60px_rgba(47,123,255,0.55)] hover:scale-[1.03] transition-all"
           >
-            Register Now
+            Register on Devpost
           </a>
           <a
-            href="#tracks"
+            href={DISCORD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-full border border-white/15 px-8 py-3.5 font-semibold text-white hover:border-flare hover:text-flare transition-colors"
           >
-            Explore Tracks
+            Join the Discord
           </a>
         </motion.div>
 
@@ -137,19 +146,25 @@ export default function Hero() {
           transition={{ delay: 0.8, duration: 0.7 }}
           className="mt-16 inline-flex flex-col items-center gap-4 glass rounded-3xl px-8 py-6"
         >
-          {done ? (
+          {!countdown.ready ? (
+            <span className="eyebrow opacity-0">Loading</span>
+          ) : countdown.phase === "closed" ? (
             <span className="eyebrow text-flare">Submissions are now closed</span>
           ) : (
             <>
-              <span className="eyebrow">Submissions Close in</span>
+              <span className="eyebrow">
+                {countdown.phase === "before"
+                  ? "Hacking starts in"
+                  : "Submissions close in"}
+              </span>
               <div className="flex items-center gap-4 md:gap-8">
-                <TimeUnit value={days} label="Days" />
+                <TimeUnit value={countdown.days} label="Days" />
                 <span className="text-2xl text-white/20 font-display">:</span>
-                <TimeUnit value={hours} label="Hrs" />
+                <TimeUnit value={countdown.hours} label="Hrs" />
                 <span className="text-2xl text-white/20 font-display">:</span>
-                <TimeUnit value={minutes} label="Min" />
+                <TimeUnit value={countdown.minutes} label="Min" />
                 <span className="text-2xl text-white/20 font-display">:</span>
-                <TimeUnit value={seconds} label="Sec" />
+                <TimeUnit value={countdown.seconds} label="Sec" />
               </div>
             </>
           )}

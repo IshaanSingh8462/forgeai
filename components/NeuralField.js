@@ -75,12 +75,12 @@ export default function NeuralField({ nodeCount = 26, className = "" }) {
     >
       <defs>
         <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#FF9D4D" stopOpacity="1" />
-          <stop offset="100%" stopColor="#FF9D4D" stopOpacity="0" />
+          <stop offset="0%" stopColor="#5CCBFF" stopOpacity="1" />
+          <stop offset="100%" stopColor="#5CCBFF" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="edgeGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#FF6B00" stopOpacity="0.7" />
-          <stop offset="100%" stopColor="#FFB800" stopOpacity="0.7" />
+          <stop offset="0%" stopColor="#2F7BFF" stopOpacity="0.7" />
+          <stop offset="100%" stopColor="#6FD3FF" stopOpacity="0.7" />
         </linearGradient>
       </defs>
 

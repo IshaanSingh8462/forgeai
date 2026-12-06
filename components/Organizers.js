@@ -51,7 +51,7 @@ export default function Team() {
 
               <div className="absolute inset-0 bg-gradient-to-br from-ember/20 via-transparent to-transparent" />
 
-              <div className="relative flex h-56 w-56 items-center justify-center rounded-full bg-ember/10 shadow-[0_0_90px_rgba(255,107,0,.25)]">
+              <div className="relative flex h-56 w-56 items-center justify-center rounded-full bg-ember/10 shadow-[0_0_90px_rgba(47,123,255,.25)]">
 
                 <span className="text-9xl select-none">🛠️</span>
 
@@ -134,7 +134,7 @@ export default function Team() {
 
           <a
             href="https://docs.google.com/forms/d/e/1FAIpQLScpuARToKC8Pn_9EidFkc4bI819v8UZSiE9b40wSibUydVVSQ/viewform"
-            className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-ember to-gold px-10 py-4 font-semibold text-void shadow-ember hover:shadow-[0_0_60px_rgba(255,107,0,.45)] transition-all hover:scale-[1.02]"
+            className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-ember to-gold px-10 py-4 font-semibold text-void shadow-ember hover:shadow-[0_0_60px_rgba(47,123,255,.45)] transition-all hover:scale-[1.02]"
           >
             Join the Team
             <span className="text-xl">→</span>
@@ -175,19 +175,19 @@ function ToolsIcon() {
     <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
       <path
         d="M36 22L58 44L46 56L24 34"
-        stroke="#ffb347"
+        stroke="#6FD3FF"
         strokeWidth="5"
         strokeLinecap="round"
       />
       <path
         d="M78 22C71 29 71 40 78 47L96 65C103 72 114 72 121 65"
-        stroke="#ffb347"
+        stroke="#6FD3FF"
         strokeWidth="5"
         strokeLinecap="round"
       />
       <path
         d="M34 82L82 34"
-        stroke="#ffb347"
+        stroke="#6FD3FF"
         strokeWidth="6"
         strokeLinecap="round"
       />
@@ -195,7 +195,7 @@ function ToolsIcon() {
         cx="30"
         cy="86"
         r="9"
-        stroke="#ffb347"
+        stroke="#6FD3FF"
         strokeWidth="5"
       />
     </svg>
@@ -205,10 +205,10 @@ function ToolsIcon() {
 function People() {
   return (
     <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
-      <circle cx="22" cy="22" r="7" stroke="#ff9c3b" strokeWidth="3"/>
-      <circle cx="42" cy="22" r="7" stroke="#ff9c3b" strokeWidth="3"/>
-      <path d="M12 48C12 39 18 35 22 35C26 35 32 39 32 48" stroke="#ff9c3b" strokeWidth="3"/>
-      <path d="M32 48C32 39 38 35 42 35C46 35 52 39 52 48" stroke="#ff9c3b" strokeWidth="3"/>
+      <circle cx="22" cy="22" r="7" stroke="#5CCBFF" strokeWidth="3"/>
+      <circle cx="42" cy="22" r="7" stroke="#5CCBFF" strokeWidth="3"/>
+      <path d="M12 48C12 39 18 35 22 35C26 35 32 39 32 48" stroke="#5CCBFF" strokeWidth="3"/>
+      <path d="M32 48C32 39 38 35 42 35C46 35 52 39 52 48" stroke="#5CCBFF" strokeWidth="3"/>
     </svg>
   );
 }
@@ -218,7 +218,7 @@ function Bolt() {
     <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
       <path
         d="M36 8L18 36H30L26 56L46 28H34L36 8Z"
-        stroke="#ff9c3b"
+        stroke="#5CCBFF"
         strokeWidth="3"
       />
     </svg>
@@ -230,7 +230,7 @@ function Heart() {
     <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
       <path
         d="M32 52L12 32C5 25 7 14 16 10C23 7 30 11 32 17C34 11 41 7 48 10C57 14 59 25 52 32L32 52Z"
-        stroke="#ff9c3b"
+        stroke="#5CCBFF"
         strokeWidth="3"
         strokeLinejoin="round"
       />

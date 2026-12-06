@@ -30,13 +30,15 @@ function TrophyIcon() {
  * }
  * label  = small eyebrow text, e.g. "1st Place Winner"
  * accent = optional { ring, glow, tone } classes (same shape as MEDAL_STYLES)
- * large  = bigger type for the 1st place card
+ * size   = "xl" | "lg" | "md" | "sm" (default). xl is the biggest.
+ * large  = legacy alias for size="lg"
  */
 export default function WinnerCard({
   winner,
   label = "Winner",
   accent = {},
   large = false,
+  size,
 }) {
   const [open, setOpen] = useState(false);
   if (!winner) return null;
@@ -45,6 +47,14 @@ export default function WinnerCard({
   const ring = accent.ring || "border-gold/40";
   const glow = accent.glow || "";
   const tone = accent.tone || "text-gold";
+
+  const SIZE = {
+    xl: { pad: "p-8 md:p-12 md:min-h-[320px]", title: "text-4xl md:text-6xl", members: "text-base md:text-lg mt-4" },
+    lg: { pad: "p-7 md:p-9 md:min-h-[260px]", title: "text-3xl md:text-5xl", members: "text-base mt-3" },
+    md: { pad: "p-6 md:p-7 md:min-h-[210px]", title: "text-2xl md:text-3xl", members: "text-sm md:text-base mt-3" },
+    sm: { pad: "p-5", title: "text-xl md:text-2xl", members: "text-sm mt-2" },
+  };
+  const sz = SIZE[size || (large ? "lg" : "sm")];
 
   return (
     <motion.div
@@ -59,8 +69,8 @@ export default function WinnerCard({
       tabIndex={0}
       transition={{ layout: { duration: 0.35, ease: "easeInOut" } }}
       className={`glass rounded-2xl border ${ring} ${glow} ${
-        large ? "p-6 md:p-7" : "p-5"
-      } text-center cursor-pointer outline-none focus-visible:border-flare/60`}
+        sz.pad
+      } text-center cursor-pointer outline-none flex flex-col items-center justify-center focus-visible:border-flare/60`}
     >
       <motion.span
         layout="position"
@@ -73,7 +83,7 @@ export default function WinnerCard({
       <motion.h4
         layout="position"
         className={`font-display font-bold text-gradient mt-3 leading-tight ${
-          large ? "text-3xl md:text-4xl" : "text-xl md:text-2xl"
+          sz.title
         }`}
       >
         {project}
@@ -81,7 +91,7 @@ export default function WinnerCard({
 
       <motion.p
         layout="position"
-        className="text-mist text-sm mt-2 leading-relaxed"
+        className={`text-mist leading-relaxed ${sz.members}`}
       >
         {members.join(" · ")}
       </motion.p>
@@ -104,7 +114,7 @@ export default function WinnerCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-ember to-gold px-5 py-2 text-xs font-semibold text-void shadow-[0_0_16px_rgba(255,107,0,0.35)] hover:shadow-[0_0_22px_rgba(255,107,0,0.5)] hover:scale-[1.03] transition-all"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-ember to-gold px-5 py-2 text-xs font-semibold text-void shadow-[0_0_16px_rgba(47,123,255,0.35)] hover:shadow-[0_0_22px_rgba(47,123,255,0.5)] hover:scale-[1.03] transition-all"
                 >
                   View on DevPost <span aria-hidden="true">→</span>
                 </a>

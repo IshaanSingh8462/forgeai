@@ -24,9 +24,9 @@ const inter = Inter({
 const SITE_URL = "https://forgehacks.dev";
 const OG_IMAGE = "/cinder.png";
 
-const TITLE = "ForgeHacks 2026 — Online AI Hackathon for Students";
+const TITLE = "ForgeHacks Winter 2026 — Free Online AI Hackathon for Students";
 const DESCRIPTION =
-  "ForgeHacks is an online AI hackathon for high school and college students worldwide. Build real-world AI projects across six tracks — October 3–10, 2026.";
+  "ForgeHacks Winter 2026 is a free online AI hackathon for students. Build AI projects across four tracks, December 19 to 27, 2026.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,7 +37,7 @@ export const metadata = {
   description: DESCRIPTION,
   keywords: [
     "ForgeHacks",
-    "ForgeHacks 2026",
+    "ForgeHacks Winter 2026",
     "ForgeHacks hackathon",
     "ForgeHacks AI hackathon",
     "AI hackathon",
@@ -47,6 +47,8 @@ export const metadata = {
     "student AI hackathon",
     "online hackathon for students",
     "AI hackathon 2026",
+    "free hackathon for students",
+    "winter hackathon",
   ],
   applicationName: "ForgeHacks",
   authors: [{ name: "ForgeHacks" }],
@@ -93,7 +95,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#060504",
+  themeColor: "#050A14",
   width: "device-width",
   initialScale: 1,
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import PersonCard from "./PersonCard";
+import PeopleGrid, { GroupLabel } from "./PeopleGrid";
 
 const Icons = {
   Users: () => (
@@ -146,98 +146,18 @@ const mentors = [
 
 export default function Mentors() {
   return (
-    <section id="mentors" className="relative overflow-hidden py-32 px-6">
-      {/* Background Glow */}
-      <div className="absolute top-1/3 right-0 h-[500px] w-[500px] rounded-full bg-ember/10 blur-[160px]" />
-
-      <div className="relative mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16"
-        >
-          <span className="eyebrow">Mentors & Community</span>
-          <h2 className="font-display text-h2 font-bold mt-5 leading-tight">
-            Guided by builders
-            <br />
-            who've been{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-ember to-gold">
-              there.
-            </span>
-          </h2>
-          <p className="text-mist text-lg mt-6 max-w-xl mx-auto leading-relaxed">
-            Our mentors bring real engineering and AI experience to help
-            teams get unstuck. Hover a card to read more.
-          </p>
-        </motion.div>
-
-        {/* MENTOR GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
-          {mentors.map((mentor, i) => (
-            <motion.div
-              key={mentor.name + i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: (i % 6) * 0.06 }}
-            >
-              <PersonCard person={mentor} />
-            </motion.div>
-          ))}
-        </div>
-
-        {/* BECOME A MENTOR CTA */}
-       {/* <motion.div 
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
-          className="glass rounded-3xl px-8 py-10 md:px-14 md:py-12 max-w-4xl mx-auto"
-        >
-          <div className="grid md:grid-cols-2 gap-10 items-center">
-            <div>
-              <h3 className="font-display text-2xl md:text-3xl font-bold">
-                Want to mentor at ForgeHacks?
-              </h3>
-              <p className="text-mist mt-3 leading-relaxed">
-                Your guidance can be the spark that turns a stuck idea into
-                something life-changing. Join our mentor bench and help
-                students bring their AI ideas to life.
-              </p>
-
-              <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSelIPzm7937j1dT61iDA6fwRG6EfitJmn7djmXrX0zCBkc8HA/viewform?usp=publish-editor"
-                className="inline-block mt-6 rounded-xl bg-gradient-to-r from-ember to-gold px-8 py-4 font-semibold text-void shadow-ember transition hover:scale-105"
-              >
-                Become a Mentor →
-              </a>
-            </div>
-
-            <div className="space-y-5">
-              {benefits.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="flex items-center gap-4"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-ember/10 border border-ember/30 shrink-0">
-                      <Icon className="h-5 w-5 text-ember" />
-                    </div>
-                    <p className="text-white/80">{item.text}</p>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-        </motion.div>  */}
+    <div id="mentors" className="mb-28">
+      <GroupLabel>Past mentors</GroupLabel>
+      <div className="max-w-4xl mx-auto">
+        <PeopleGrid
+          people={mentors}
+          desktop={3}
+          tablet={3}
+          cellHeight="sm:h-[232px]"
+          hoverWidth="sm:w-[400px]"
+          gridClass="sm:grid-cols-3"
+        />
       </div>
-    </section>
+    </div>
   );
 }

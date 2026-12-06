@@ -5,9 +5,9 @@ import NeuralField from "./NeuralField";
 import BuildVisual from "./BuildVisual";
 
 const paragraphs = [
-  "This is the first edition of ForgeHacks, a fully online hackathon created for one reason: to give innovative students everywhere a space to invent, collaborate, and grow without limits.",
-  "We're going beyond basic coding and going towards Artificial Intelligence. Whether you’re experimenting with generative AI, building autonomous agents, creating intelligent tools, or exploring entirely new ideas, we want to see what you can create when given time and support.",
-  "You’ll get 7 days to build, along with mentor meetings, hands-on workshops for all levels, and prizes celebrating the most innovative projects.",
+  "ForgeHacks is a free, fully online hackathon for students. We built it so anyone, anywhere, can spend a few days making something real with AI, whatever their experience.",
+  "Whether you're experimenting with generative AI, building agents, or making a tool you wish existed, pick a track and start. Work solo or with a team.",
+  "Winter 2026 runs December 19 to 27. Our first event in October brought in builders from 82 countries, and we're doing it again.",
 ];
 
 export default function About() {

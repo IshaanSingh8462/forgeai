@@ -31,7 +31,7 @@ export function OrganizationJsonLd() {
     sameAs: [
       "https://www.instagram.com/forge.hacks/",
       "https://discord.gg/RXENwZ5nc4",
-      "https://forgehacks-2026.devpost.com/",
+      "https://forgehacks-winter-2026.devpost.com/", // TODO: match DEVPOST_URL in siteConfig.js
     ],
   };
   return <JsonLd data={data} />;
@@ -51,12 +51,12 @@ export function EventJsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "Event",
-    name: "ForgeHacks 2026",
+    name: "ForgeHacks Winter 2026",
     description:
-      "ForgeHacks 2026 is an online AI hackathon where high school and college students build AI projects across six tracks: Healthcare, Education, Climate, Business, Cybersecurity, and Creativity.",
-    // Matches the countdown target in components/Hero.js.
-    startDate: "2026-10-03T12:00:00-04:00",
-    endDate: "2026-10-10T12:00:00-04:00",
+      "ForgeHacks Winter 2026 is a free online AI hackathon for students, December 19 to 27, 2026. Participants build AI projects across four tracks: AI + Education, AI for Social Good, AI + Cybersecurity, and Open Innovation.",
+    // Matches HACKING_STARTS / SUBMISSIONS_CLOSE in components/siteConfig.js.
+    startDate: "2026-12-19T12:00:00-05:00",
+    endDate: "2026-12-27T12:00:00-05:00",
     eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     location: {

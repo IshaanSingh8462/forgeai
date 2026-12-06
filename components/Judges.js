@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import PersonCard from "./PersonCard";
+import PeopleGrid, { GroupLabel } from "./PeopleGrid";
 
 // ─────────────────────────────────────────────────────────────
 // JUDGES — one object per person. Add/remove entries freely,
@@ -190,42 +189,14 @@ const judges = [
 
 export default function Judges() {
   return (
-    <section id="judges" className="relative py-28 px-6 overflow-hidden">
-      <div className="absolute left-1/2 top-0 -translate-x-1/2 h-[500px] w-[700px] rounded-full bg-ember/10 blur-[170px] pointer-events-none" />
-
-      <div className="relative mx-auto max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16"
-        >
-          <span className="eyebrow">Judges</span>
-          <h2 className="font-display text-h2 font-bold mt-3">
-            Meet the judges.
-          </h2>
-          <p className="text-mist mt-5 max-w-xl mx-auto text-sm leading-relaxed">
-            Our judging panel brings real industry and technical experience
-            to evaluating every ForgeHacks project. Hover a card to read
-            more.
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {judges.map((judge, i) => (
-            <motion.div
-              key={judge.name + i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: (i % 6) * 0.06 }}
-            >
-              <PersonCard person={judge} />
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <div id="judges" className="mb-28">
+      <GroupLabel>Past judges</GroupLabel>
+      <PeopleGrid
+        people={judges}
+        desktop={5}
+        tablet={3}
+        gridClass="sm:grid-cols-3 lg:grid-cols-5"
+      />
+    </div>
   );
 }
